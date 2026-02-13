@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You 💕</title>
+
+<!-- Romantic + Calligraphy Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background-color: #ffb6d9;
+    font-family: 'Great Vibes', cursive;
+    overflow: hidden;
+}
+
+/* Envelope */
+#envelopeContainer {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#envelope {
+    background: white;
+    padding: 50px 80px;
+    border-radius: 10px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    cursor: pointer;
+    font-size: 40px;
+    transition: transform 0.3s ease;
+}
+
+#envelope:hover {
+    transform: scale(1.05);
+}
+
+/* Main Content */
+#mainContent {
+    display: none;
+    text-align: center;
+    padding-top: 100px;
+    color: white;
+    position: relative;
+}
+
+h1 {
+    font-size: 60px;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 30px;
+    margin: 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Great Vibes', cursive;
+    position: relative;
+}
+
+.yesBtn {
+    background: white;
+    color: #ff69b4;
+}
+
+.noBtn {
+    background: #ff4d6d;
+    color: white;
+    position: absolute;
+}
+
+/* Polaroid Corner Photos */
+.corner-photo {
+    position: fixed;
+    width: 150px;
+    background: white;
+    padding: 10px 10px 25px 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    border-radius: 6px;
+}
+
+.corner-photo img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.top-left { top: 30px; left: 30px; transform: rotate(-8deg); }
+.bottom-left { bottom: 30px; left: 30px; transform: rotate(6deg); }
+.top-right { top: 30px; right: 30px; transform: rotate(7deg); }
+.bottom-right { bottom: 30px; right: 30px; transform: rotate(-6deg); }
+
+/* Notepad Itinerary */
+#itinerary {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 420px;
+    padding: 50px 40px 40px 60px;
+    background: repeating-linear-gradient(
+        white,
+        white 28px,
+        #f2f2f2 29px
+    );
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    border-radius: 10px;
+    font-size: 26px;
+    line-height: 36px;
+    color: #333;
+    font-family: 'Dancing Script', cursive;
+    text-align: left;
+}
+
+/* Red Margin Line */
+#itinerary::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 40px;
+    width: 2px;
+    height: 100%;
+    background: #ff4d6d;
+}
+
+#itinerary h2 {
+    text-align: center;
+    margin-top: 0;
+}
+
+.closeBtn {
+    margin-top: 20px;
+    background: #ff69b4;
+    color: white;
+    font-size: 20px;
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="envelopeContainer">
+    <div id="envelope" onclick="openLetter()">💌 Open Me</div>
+</div>
+
+<div id="mainContent">
+    <h1>Will you be my Valentine? </h1>
+
+    <button class="yesBtn" onclick="showItinerary()">Yes (:</button>
+    <button class="noBtn" id="noButton">No ):</button>
+
+    <!-- Polaroids -->
+    <div class="corner-photo top-left"><img src="pic1.jpeg"></div>
+    <div class="corner-photo bottom-left"><img src="pic2.jpeg"></div>
+    <div class="corner-photo top-right"><img src="pic3.jpeg"></div>
+    <div class="corner-photo bottom-right"><img src="pic4.jpeg"></div>
+</div>
+
+<!-- Itinerary -->
+<div id="itinerary">
+    <h2>Our Day Itinerary </h2>
+    1:00 PM – Brunch at Kirby Lane <br>
+    6:00 PM – Watch the sunset <br>
+    9:30 PM – Pregame <br>
+    10:30 PM – Valentine's Rave <br>
+    
+    <center>
+        <button class="closeBtn" onclick="closeItinerary()">Close</button>
+    </center>
+</div>
+
+<script>
+function openLetter() {
+    document.getElementById("envelopeContainer").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+
+    // Position No button initially
+    moveNoButton();
+}
+
+function showItinerary() {
+    document.getElementById("itinerary").style.display = "block";
+}
+
+function closeItinerary() {
+    document.getElementById("itinerary").style.display = "none";
+}
+
+/* No button runs away */
+const noBtn = document.getElementById("noButton");
+
+function moveNoButton() {
+    const maxX = window.innerWidth - 150;
+    const maxY = window.innerHeight - 100;
+
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+</script>
+
+</body>
+</html>
